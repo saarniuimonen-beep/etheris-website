@@ -1,13 +1,5 @@
 (() => {
   const root = document.documentElement;
-  const stored = localStorage.getItem("etheris-theme");
-  if (stored === "light" || stored === "dark") {
-    root.setAttribute("data-theme", stored);
-  } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-    root.setAttribute("data-theme", "light");
-  } else {
-    root.setAttribute("data-theme", "dark");
-  }
 
   const themeBtn = document.querySelector("[data-theme-toggle]");
   if (themeBtn) {
@@ -21,9 +13,30 @@
   const toggle = document.querySelector("[data-menu-toggle]");
   const links = document.querySelector("[data-nav-links]");
   if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
+    const setOpen = (open) => {
+      links.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    toggle.addEventListener("click", () => setOpen(!links.classList.contains("open")));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (!links.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
     });
   }
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.getAttribute("data-copy"));
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent.trim());
+        btn.textContent = "Copied";
+      } catch {
+        btn.textContent = "Select & copy";
+      }
+      setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+    });
+  });
 })();

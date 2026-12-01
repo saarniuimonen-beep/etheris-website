@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Etheris OS — Lightweight Arch Linux desktop</title>
   <meta name="description" content="Etheris OS is an independent Arch-based Wayland Linux distribution with a clear Sway desktop, performance tools, and honest status about what works today. Not affiliated with other Etheris brands.">
-  <meta name="theme-color" content="#07111f">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07111f">
+  <script>(()=>{const s=localStorage.getItem("etheris-theme");document.documentElement.setAttribute("data-theme",s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})()</script>
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">etheris os</a>
-      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30">etheris os</a>
       <ul class="nav-links" id="site-nav" data-nav-links>
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="pages/about.html">About</a></li>
@@ -25,53 +25,93 @@
         <li><a href="pages/community.html">Community</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">Theme</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+          <svg class="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a class="btn btn-primary" href="pages/download.html">Download</a>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="hero-media" role="img" aria-label="Etheris desktop with Ocean Glass theme"></div>
-      <div class="wrap hero-copy reveal">
-        <p class="status-pill">0.1.0-alpha · public development</p>
-        <h1 class="hero-brand">Etheris OS</h1>
-        <p>An independent Arch-based Wayland Linux distribution with a clear Sway desktop. Open source, public alpha — light on resources, honest about what works today.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="pages/download.html">Download</a>
-          <a class="btn" href="https://github.com/saarniuimonen-beep/etheris-os/releases">Releases</a>
-          <a class="btn btn-ghost" href="pages/docs.html">Docs</a>
+      <div class="hero-rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="reveal">
+            <p class="status-pill">0.1.0-alpha · public development</p>
+            <h1 class="hero-brand">Etheris OS</h1>
+            <p class="hero-lede">An independent Arch-based Wayland Linux distribution with a clear Sway desktop. Open source, public alpha — light on resources, honest about what works today.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="pages/download.html">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                Download
+              </a>
+              <a class="btn btn-lg" href="https://github.com/saarniuimonen-beep/etheris-os/releases">Releases</a>
+              <a class="btn btn-ghost btn-lg" href="pages/docs.html">Docs</a>
+            </div>
+          </div>
+          <div class="terminal reveal reveal-2" aria-label="Example commands for building and checking Etheris OS">
+            <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>etheris-os</span></div>
+            <pre><code><span class="t-c"># build the live ISO (Podman)</span>
+<span class="t-p">$ </span>git clone \
+    https://github.com/saarniuimonen-beep/etheris-os.git
+<span class="t-p">$ </span>cd etheris-os &amp;&amp; <span class="t-k">./build.sh</span>
+<span class="t-c"># → out/etheris-*.iso + out/SHA256SUMS</span>
+
+<span class="t-c"># on a running system</span>
+<span class="t-p">$ </span><span class="t-k">etheris doctor</span>
+<span class="t-p">$ </span><span class="t-k">etheris ram idle-check</span></code></pre>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>~500 MB</strong><span>idle RAM goal</span></div>
+          <div class="stat"><strong>4</strong><span>performance profiles</span></div>
+          <div class="stat"><strong>0</strong><span>telemetry by default</span></div>
+          <div class="stat"><strong>x86_64</strong><span>UEFI or BIOS</span></div>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <h2>Built for everyday use</h2>
-        <p class="lede">Etheris ships a ready Sway desktop, practical system tools, and performance controls that only show options your hardware supports.</p>
+        <div class="section-head">
+          <p class="eyebrow">What’s inside</p>
+          <h2>Aimed at everyday use</h2>
+          <p class="lede">Etheris ships a Sway desktop for Alpha testing, practical system tools, and performance controls that only show options your hardware supports.</p>
+        </div>
         <div class="feature-grid">
           <article class="feature">
+            <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
             <h3>Etheris desktop</h3>
             <p>Ocean Glass theme, panel or dock, Rofi launcher, graphical login, and Settings that stay out of the way.</p>
           </article>
           <article class="feature">
+            <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.2"/></svg></div>
             <h3>Performance Manager</h3>
             <p>Four profiles — Maximum, Balanced, Quiet, Power Saving — applied through safe CPU and GPU interfaces. No overclocking.</p>
           </article>
           <article class="feature">
+            <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
             <h3>GPU Manager</h3>
             <p>Detect NVIDIA, AMD, and Intel graphics, review driver recommendations, and keep performance settings consistent.</p>
           </article>
           <article class="feature">
-            <h3>Gaming-ready stack</h3>
-            <p>Steam, Proton helpers, multilib, and GameMode where appropriate — without anti-cheat bypass tooling.</p>
+            <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 5.6A3 3 0 0 0 5 17.5c1 0 1.9-.5 2.4-1.3L9 14h6l1.6 2.2c.5.8 1.4 1.3 2.4 1.3a3 3 0 0 0 2.9-3.3l-.6-5.6a4 4 0 0 0-4-3.6z"/></svg></div>
+            <h3>Gaming stack (QEMU seals)</h3>
+            <p>Steam, Proton helpers, multilib, and GameMode where appropriate — stack seals only; no physical GPU or anti-cheat bypass claims.</p>
           </article>
           <article class="feature">
+            <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
             <h3>Privacy defaults</h3>
             <p>No telemetry by default, nftables on, SSH off unless you enable it. Security claims stay limited and documented.</p>
           </article>
           <article class="feature">
+            <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div>
             <h3>Arch foundation</h3>
             <p>pacman, rolling packages with optional Archive lag channels, and a lightweight installer path under active testing.</p>
           </article>
@@ -79,49 +119,75 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-tight">
       <div class="wrap split">
         <div>
+          <p class="eyebrow">Lean by design</p>
           <h2>Light on memory — without cutting corners</h2>
           <p class="lede">The ~500 MB idle RAM target is a goal, not a guarantee. Etheris keeps a usable desktop rather than removing security, drivers, or reliability.</p>
           <p class="lede">Hardware support is listed only when it has been tested. Untested hardware is marked untested.</p>
-          <a class="btn" href="pages/features.html">Explore features</a>
+          <a class="btn" href="pages/features.html">Explore features <span aria-hidden="true">→</span></a>
         </div>
         <aside class="panel">
-          <h3>Public alpha status</h3>
-          <ul>
+          <h3><span class="badge badge-warn">Alpha</span> Public alpha status</h3>
+          <ul class="check-list">
             <li>Source + website are public on GitHub</li>
-            <li>First tagged release: <code>v0.1.0-alpha</code></li>
+            <li>First tagged release: <code>v0.1.0-alpha</code> — not 1.0</li>
             <li>Live ISO boots in QEMU; desktop, installer, and doctor included</li>
-            <li>Physical GPU certification still open — not a stable release</li>
+          </ul>
+          <ul class="check-list warn">
+            <li>Secure Boot unsupported; physical GPU / adapter matrix still open</li>
           </ul>
         </aside>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-tight">
       <div class="wrap">
-        <h2>Download and source</h2>
-        <p class="lede">Etheris is public. Grab checksums and release notes on GitHub, build the ISO with <code>./build.sh</code>, or follow the download page when a mirror hosts the image.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="pages/download.html">Download</a>
-          <a class="btn" href="https://github.com/saarniuimonen-beep/etheris-os">Source</a>
-          <a class="btn btn-ghost" href="pages/community.html">Community</a>
+        <div class="cta">
+          <div>
+            <h2>Download and source</h2>
+            <p class="lede">Etheris is public Alpha. Grab checksums and release notes on GitHub; build the ISO with <code>./build.sh</code> (the image is over GitHub’s 2 GiB limit), or follow the download page when a mirror hosts it.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="pages/download.html">Download</a>
+            <a class="btn" href="https://github.com/saarniuimonen-beep/etheris-os">Source</a>
+            <a class="btn btn-ghost" href="pages/community.html">Community</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <div>© Etheris OS · independent Linux distribution</div>
-        <p class="footer-note">Not affiliated with Etheris Labs, Etheris AG, Etheris Chile, AETHERIS, or any other company or product named Etheris.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="26" height="26">etheris os</a>
+          <p>An independent, open-source Arch-based Wayland Linux distribution. Public alpha.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/features.html">Features</a></li>
+            <li><a href="pages/download.html">Download</a></li>
+            <li><a href="pages/development.html">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="pages/docs.html">Documentation</a></li>
+            <li><a href="pages/community.html">Support</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os">Source on GitHub</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os/releases">Releases</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <a href="pages/docs.html">Documentation</a> ·
-        <a href="pages/development.html">Source</a> ·
-        <a href="pages/community.html">Support</a>
+      <div class="footer-bottom">
+        <span>© Etheris OS · independent Linux distribution</span>
+        <p class="footer-note">Not affiliated with Etheris Labs, Etheris AG, Etheris Chile, AETHERIS, or any other company or product named Etheris.</p>
       </div>
     </div>
   </footer>

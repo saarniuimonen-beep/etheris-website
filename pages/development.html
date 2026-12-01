@@ -6,14 +6,15 @@
   <title>Development — Etheris OS</title>
   <meta name="description" content="Etheris OS development status, repositories, and contribution overview.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07111f">
+  <script>(()=>{const s=localStorage.getItem("etheris-theme");document.documentElement.setAttribute("data-theme",s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})()</script>
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="">etheris os</a>
-      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="30" height="30">etheris os</a>
       <ul class="nav-links" id="site-nav" data-nav-links>
         <li><a href="../index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -24,44 +25,93 @@
         <li><a href="community.html">Community</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">Theme</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+          <svg class="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary" href="download.html">Download</a>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
   <main id="main" class="wrap">
     <header class="page-hero">
+      <p class="eyebrow">Development</p>
       <h1>Development</h1>
       <p>Active 0.1.0-alpha development. Source and this site are on GitHub.</p>
     </header>
-    <article class="prose section" style="padding-top:0">
-      <h2>Repositories</h2>
-      <ul>
-        <li><a href="https://github.com/saarniuimonen-beep/etheris-os">etheris-os</a> — ISO profile, desktop, installer, docs</li>
-        <li><a href="https://github.com/saarniuimonen-beep/etheris-website">etheris-website</a> — this site</li>
-      </ul>
-      <div class="callout">Public alpha: tagged releases publish checksums + notes. Build the ISO with <code>./build.sh</code> or use a linked mirror when the image exceeds GitHub’s 2 GiB limit.</div>
-      <h2>Build</h2>
-      <p>Build the ISO with Podman: <code>./build.sh</code>. Tests run in a user-session QEMU VM and should not change your host system.</p>
-      <h2>Recent progress (through 2026-11-19)</h2>
-      <ul>
-        <li>Desktop polish: Menu, launcher, greeter, Ocean Glass / Flow tokens, power menu</li>
-        <li>QEMU rock-solid gates: stability, reliability, security, bugs, game-ready stack, idle RAM (~209 MiB)</li>
-        <li>Installer persistence and optional LUKS unlock E2E</li>
-        <li>Software Center, Monitor, Privacy tools, doctor</li>
-        <li>Gaming: <code>etheris-steam</code> + desktop hook, GameMode groups, NVIDIA modeset, no global SDL X11 poison</li>
-      </ul>
-      <h2>Still open</h2>
-      <ul>
-        <li>Physical GPU / hardware matrix evidence (real titles)</li>
-        <li>Secure Boot and signed public releases</li>
-        <li>Installer recovery polish and public ISO hosting</li>
-      </ul>
-    </article>
+    <div class="section section-tight page-layout">
+      <article class="prose">
+        <h2>Repositories</h2>
+        <ul>
+          <li><a href="https://github.com/saarniuimonen-beep/etheris-os">etheris-os</a> — ISO profile, desktop, installer, docs</li>
+          <li><a href="https://github.com/saarniuimonen-beep/etheris-website">etheris-website</a> — this site</li>
+        </ul>
+        <div class="callout">Public alpha: tagged releases publish checksums + notes. Build the ISO with <code>./build.sh</code> or use a linked mirror when the image exceeds GitHub’s 2 GiB limit.</div>
+        <h2>Build</h2>
+        <p>Build the ISO with Podman: <code>./build.sh</code>. Tests run in a user-session QEMU VM and should not change your host system.</p>
+        <h2>Recent progress (through 2026-11-19)</h2>
+        <ul>
+          <li>Desktop polish: Menu, launcher, greeter, Ocean Glass / Flow tokens, power menu</li>
+          <li>QEMU / tree seals (not a 1.0 product seal): stability, reliability, security, bugs, game-ready <em>stack</em>, idle <code>session_pss</code> under the ~500 MiB goal</li>
+          <li>Installer persistence and optional LUKS unlock E2E in QEMU</li>
+          <li>Software Center, Monitor, Privacy tools, doctor</li>
+          <li>Gaming helpers: <code>etheris-steam</code> + desktop hook, GameMode groups, NVIDIA modeset notes — no physical GPU certification claimed</li>
+        </ul>
+        <h2>Still open / explicitly unsupported</h2>
+        <ul>
+          <li>Physical GPU / hardware matrix evidence (real titles on DUT)</li>
+          <li>Secure Boot — product claim remains <strong>unsupported</strong> (plan + OVMF probe only; no signed Etheris keys)</li>
+          <li>Signed public release artifacts and a hosted &lt;2 GiB ISO mirror</li>
+          <li>Installer recovery polish toward rock-solid 0.2 reliability</li>
+        </ul>
+      </article>
+      <aside class="page-aside">
+        <div class="panel">
+          <h3>Quick links</h3>
+          <ul>
+            <li><a href="download.html">Download 0.1.0-alpha</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os/blob/main/docs/GETTING-STARTED.md">Getting started</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os">Source on GitHub</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os/issues">Report an issue</a></li>
+          </ul>
+          <span class="badge badge-warn">Public alpha</span>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <div>© Etheris OS · independent Linux distribution</div>
-      <p class="footer-note">Not affiliated with Etheris Labs, Etheris AG, Etheris Chile, AETHERIS, or any other company or product named Etheris.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="26" height="26">etheris os</a>
+          <p>An independent, open-source Arch-based Wayland Linux distribution. Public alpha.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="development.html">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="community.html">Support</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os">Source on GitHub</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os/releases">Releases</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Etheris OS · independent Linux distribution</span>
+        <p class="footer-note">Not affiliated with Etheris Labs, Etheris AG, Etheris Chile, AETHERIS, or any other company or product named Etheris.</p>
+      </div>
     </div>
   </footer>
   <script src="../js/site.js" defer></script>

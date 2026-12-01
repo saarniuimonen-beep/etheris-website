@@ -6,7 +6,7 @@ Static website for the **Etheris OS** Linux distribution. No build step — open
 
 **OS source:** https://github.com/saarniuimonen-beep/etheris-os
 
-**Public alpha:** [Download](pages/download.html) · [GitHub Releases](https://github.com/saarniuimonen-beep/etheris-os/releases) · build with `./build.sh` in the OS repo.
+**Public alpha (0.1.0-alpha, not 1.0):** [Download](pages/download.html) · [GitHub Releases](https://github.com/saarniuimonen-beep/etheris-os/releases) · build with `./build.sh` in the OS repo. Secure Boot unsupported; QEMU seals ≠ physical DUT.
 
 **Intended custom domain:** `etheris-os.org` (available — buy it, then set DNS below)
 

@@ -6,14 +6,15 @@
   <title>About — Etheris OS</title>
   <meta name="description" content="Project goals, design philosophy, and technical foundation of Etheris OS.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07111f">
+  <script>(()=>{const s=localStorage.getItem("etheris-theme");document.documentElement.setAttribute("data-theme",s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})()</script>
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="">etheris os</a>
-      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="30" height="30">etheris os</a>
       <ul class="nav-links" id="site-nav" data-nav-links>
         <li><a href="../index.html">Home</a></li>
         <li><a href="about.html" aria-current="page">About</a></li>
@@ -24,35 +25,82 @@
         <li><a href="community.html">Community</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">Theme</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+          <svg class="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a class="btn btn-primary" href="download.html">Download</a>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
   <main id="main" class="wrap">
     <header class="page-hero">
+      <p class="eyebrow">About</p>
       <h1>About Etheris OS</h1>
       <p>An independent Arch-based Wayland Linux distribution with a themed Sway desktop and practical system tools.</p>
     </header>
-    <article class="prose section" style="padding-top:0">
-      <h2>Independence</h2>
-      <p><strong>Etheris OS</strong> is a standalone Linux distribution project. It is not affiliated with, endorsed by, or related to Etheris Labs, Etheris AG, Etheris Chile (invoicing), AETHERIS, or any other company or product that uses the name Etheris.</p>
-      <h2>Goals</h2>
-      <p>Etheris OS aims to be usable day-to-day: a consistent desktop, tested hardware notes, and tools for performance, gaming, and development — without overselling.</p>
-      <h2>Look and feel</h2>
-      <p><strong>Ocean Glass</strong> is the default theme: cool blues, soft transparency, calm motion, and readable text. Panels can look see-through; full-screen blur is not claimed on Sway.</p>
-      <h2>Technical foundation</h2>
-      <p>Based on Arch Linux (pacman, systemd). Default desktop is Sway. The stable update channel uses packages that are a bit older than Arch’s newest ones, for calmer updates. You can change the install freely today; a read-only “immutable” mode is only planned.</p>
-      <h2>Privacy</h2>
-      <p>No telemetry by default. Firewall on. SSH not enabled by default. See the security docs for limits — Etheris does not claim to be “completely secure.”</p>
-      <h2>Current status</h2>
-      <p class="callout">Etheris is <strong>0.1.0-alpha</strong>. The live desktop is still being tested. Public downloads and GitHub links are not published yet.</p>
-    </article>
+    <div class="section section-tight page-layout">
+      <article class="prose">
+        <h2>Independence</h2>
+        <p><strong>Etheris OS</strong> is a standalone Linux distribution project. It is not affiliated with, endorsed by, or related to Etheris Labs, Etheris AG, Etheris Chile (invoicing), AETHERIS, or any other company or product that uses the name Etheris.</p>
+        <h2>Goals</h2>
+        <p>Etheris OS aims to be usable day-to-day: a consistent desktop, tested hardware notes, and tools for performance, gaming, and development — without overselling.</p>
+        <h2>Look and feel</h2>
+        <p><strong>Ocean Glass</strong> is the default theme: cool blues, soft transparency, calm motion, and readable text. Panels can look see-through; full-screen blur is not claimed on Sway.</p>
+        <h2>Technical foundation</h2>
+        <p>Based on Arch Linux (pacman, systemd). Default desktop is Sway. The <code>stable</code> update channel uses Archive-lagged packages (calmer than Arch tip)—not a promise of production stability. You can change the install freely today. Optional Btrfs <strong>immutable-prep</strong> can remount <code>/usr</code> read-only for experiments; full immutable A/B updates are <strong>not</strong> shipped.</p>
+        <h2>Privacy</h2>
+        <p>No telemetry by default. Firewall on. SSH not enabled by default. See the security docs for limits — Etheris does not claim to be “completely secure.”</p>
+        <h2>Current status</h2>
+        <p class="callout">Etheris is <strong>0.1.0-alpha</strong> — a public development tag, <strong>not</strong> a stable 1.0 product. Source, website, and release checksums are public; the ~2.1 GiB ISO may need a mirror or a local <code>./build.sh</code>. Secure Boot is <strong>unsupported</strong>. Physical GPU / Wi‑Fi / Bluetooth certification is still open. Try in a VM first.</p>
+      </article>
+      <aside class="page-aside">
+        <div class="panel">
+          <h3>Quick links</h3>
+          <ul>
+            <li><a href="download.html">Download 0.1.0-alpha</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os/blob/main/docs/GETTING-STARTED.md">Getting started</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os">Source on GitHub</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os/issues">Report an issue</a></li>
+          </ul>
+          <span class="badge badge-warn">Public alpha</span>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <div>© Etheris OS · independent Linux distribution</div>
-      <p class="footer-note">Not affiliated with Etheris Labs, Etheris AG, Etheris Chile, AETHERIS, or any other company or product named Etheris.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="26" height="26">etheris os</a>
+          <p>An independent, open-source Arch-based Wayland Linux distribution. Public alpha.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="development.html">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="community.html">Support</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os">Source on GitHub</a></li>
+            <li><a href="https://github.com/saarniuimonen-beep/etheris-os/releases">Releases</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Etheris OS · independent Linux distribution</span>
+        <p class="footer-note">Not affiliated with Etheris Labs, Etheris AG, Etheris Chile, AETHERIS, or any other company or product named Etheris.</p>
+      </div>
     </div>
   </footer>
   <script src="../js/site.js" defer></script>
